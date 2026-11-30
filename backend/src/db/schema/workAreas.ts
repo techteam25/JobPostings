@@ -4,7 +4,6 @@ import {
   int,
   varchar,
   unique,
-  foreignKey,
 } from "drizzle-orm/mysql-core";
 import { relations } from "drizzle-orm";
 import { jobPreferences } from "@/db/schema/jobPreferences";
@@ -19,18 +18,15 @@ export const jobPreferenceWorkAreas = mysqlTable(
   "job_preference_work_areas",
   {
     id: int("id").autoincrement().primaryKey(),
-    jobPreferenceId: int("job_preference_id").notNull(),
+    jobPreferenceId: int("job_preference_id")
+      .notNull()
+      .references(() => jobPreferences.id, { onDelete: "cascade" }),
     workAreaId: int("work_area_id")
       .notNull()
       .references(() => workAreas.id, { onDelete: "cascade" }),
   },
   (t) => [
     unique("unq_preference_work_area").on(t.jobPreferenceId, t.workAreaId),
-    foreignKey({
-      columns: [t.jobPreferenceId],
-      foreignColumns: [jobPreferences.id],
-      name: "job_preference_work_areas_job_preference_ids_fk",
-    }).onDelete("cascade"),
   ],
 );
 

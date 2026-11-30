@@ -23,7 +23,6 @@ import {
   SCHEDULE_TYPE_OPTIONS,
 } from "@/schemas/job-preferences";
 import { useUpdateJobPreferences } from "../hooks/use-job-preferences";
-import { orderWorkScheduleDays } from "./work-schedule-order";
 
 interface WorkScheduleDialogProps {
   open: boolean;
@@ -42,12 +41,12 @@ export function WorkScheduleDialog({
 
   const form = useForm({
     defaultValues: {
-      workScheduleDays: orderWorkScheduleDays(defaultWorkScheduleDays),
+      workScheduleDays: defaultWorkScheduleDays,
       scheduleTypes: defaultScheduleTypes,
     },
     onSubmit: async ({ value }) => {
       await mutation.mutateAsync({
-        workScheduleDays: orderWorkScheduleDays(value.workScheduleDays),
+        workScheduleDays: value.workScheduleDays,
         scheduleTypes: value.scheduleTypes,
       });
       onOpenChange(false);
@@ -93,13 +92,11 @@ export function WorkScheduleDialog({
                             onCheckedChange={(isChecked) => {
                               const current = field.state.value;
                               field.handleChange(
-                                orderWorkScheduleDays(
-                                  isChecked
-                                    ? [...current, option.value]
-                                    : current.filter(
-                                        (v: string) => v !== option.value,
-                                      ),
-                                ),
+                                isChecked
+                                  ? [...current, option.value]
+                                  : current.filter(
+                                      (v: string) => v !== option.value,
+                                    ),
                               );
                             }}
                           />
