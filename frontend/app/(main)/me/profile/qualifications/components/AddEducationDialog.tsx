@@ -1,6 +1,5 @@
 "use client";
 
-import { useRef } from "react";
 import { useForm } from "@tanstack/react-form";
 import { Plus, Trash2 } from "lucide-react";
 import { z } from "zod";
@@ -18,7 +17,6 @@ import {
 import { ScrollableArea } from "@/components/ui/scroll-affordance";
 import { Separator } from "@/components/ui/separator";
 import { EducationFormFields } from "./EducationFormFields";
-import { getEducationRowsToSave } from "./education-rows";
 import { useBatchCreateEducations } from "../hooks/manage-educations";
 import {
   educationFormSchema,
@@ -34,8 +32,6 @@ const emptyEntry: EducationFormData = {
   endDate: undefined,
 };
 
-type EducationRow = EducationFormData & { rowKey: string };
-
 interface AddEducationDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -46,15 +42,13 @@ export function AddEducationDialog({
   onOpenChange,
 }: AddEducationDialogProps) {
   const batchCreateMutation = useBatchCreateEducations();
-  const nextRowKey = useRef(0);
 
   const form = useForm({
     defaultValues: {
-      educations: [{ ...emptyEntry, rowKey: "initial" }] as EducationRow[],
+      educations: [{ ...emptyEntry }] as EducationFormData[],
     },
     onSubmit: async ({ value }) => {
-      const rowsToSave = getEducationRowsToSave(value.educations);
-      const result = z.array(educationFormSchema).safeParse(rowsToSave);
+      const result = z.array(educationFormSchema).safeParse(value.educations);
       if (!result.success) {
         toast.error(
           result.error.issues[0]?.message || "Please check your form inputs",
@@ -171,12 +165,7 @@ export function AddEducationDialog({
                     variant="outline"
                     size="sm"
                     className="w-full"
-                    onClick={() =>
-                      arrayField.pushValue({
-                        ...emptyEntry,
-                        rowKey: `row-${++nextRowKey.current}`,
-                      })
-                    }
+                    onClick={() => arrayField.pushValue({ ...emptyEntry })}
                   >
                     <Plus data-icon="inline-start" />
                     Add Another

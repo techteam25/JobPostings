@@ -17,19 +17,13 @@ instance.interceptors.response.use(
       window.location.href = "/sign-in";
     }
 
-    const data = error.response?.data;
     const message =
-      data?.message ||
-      data?.error?.message ||
+      error.response?.data?.message ||
       error.message ||
       "An unexpected error occurred";
     const statusCode = error.response?.status || 500;
-    const errorCode = data?.errorCode || data?.error?.code || "UNKNOWN_ERROR";
-    const rawDetails = data?.error?.details ?? data?.details;
-    const details = Array.isArray(rawDetails) ? rawDetails : undefined;
+    const errorCode = error.response?.data?.errorCode || "UNKNOWN_ERROR";
 
-    return Promise.reject(
-      new ApiError(statusCode, message, errorCode, details),
-    );
+    return Promise.reject(new ApiError(statusCode, message, errorCode));
   },
 );

@@ -50,7 +50,7 @@ export interface TypesenseJobServicePort {
     q?: string,
     filters?: string,
     options?: {
-      sortBy?: "createdAt" | "title";
+      sortBy?: string;
       sortDirection?: "asc" | "desc";
       page?: number;
       limit?: number;
