@@ -3,6 +3,7 @@ import { cn } from "@/lib/utils";
 
 import type { Metadata } from "next";
 
+import Script from "next/script";
 import { Montserrat, Poppins } from "next/font/google";
 
 import Providers from "@/providers";
@@ -42,6 +43,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Providers>{children}</Providers>
         <WebVitalsReporter />
         <Toaster position="bottom-right" />
+        <Script
+          src="https://bugpin.ttapps.org/widget.js"
+          data-api-key="proj_7e2aa150116743fab600a8ea3e356153"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );
